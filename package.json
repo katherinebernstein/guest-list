@@ -1,0 +1,17 @@
+{
+  "name": "guest-list",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/limelight": "^5.2.0",
+    "@fontsource/dm-sans": "^5.2.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

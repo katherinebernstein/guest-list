@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041d1f">
+  <meta name="description" content="Guess the secret rule at a very exclusive club. Test words at the door, then decide who gets in. A new word puzzle every day.">
+  <title>Guest List · Daily word puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <style>@font-face {
+  font-family: Deco;
+  src: url(limelight-400.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(dm-sans-500.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(dm-sans-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(dm-sans-800.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --gold: #f1cc87;
+  --white: #fff5da;
+  --line: #b58c4c99;
+  --dark: #071e20;
+  --green: #8de6bf;
+  --red: #ff9d95;
+  --paper: #fff0c9;
+  --sub: #b6c8c4;
+  --button: linear-gradient(174deg, #ffeca9, #e9b966 70%, #e6aa57);
+  font:
+    500 16px / 1.4 DM,
+    system-ui,
+    sans-serif;
+  color: var(--white);
+  background: #041618;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  isolation: isolate;
+  min-height: 100svh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url(club.png) center / 100% 100% no-repeat;
+  z-index: -1;
+}
+h1,
+h2,
+p,
+ul,
+button {
+  padding: 0;
+  margin: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.55em;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    filter 0.15s,
+    transform 0.15s;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffdc81;
+  outline-offset: 4px;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+button[hidden],
+div[hidden],
+p[hidden] {
+  display: none;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+.stage {
+  width: min(56vw, 600px);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3.1svh, 36px) 0 max(18px, env(safe-area-inset-bottom));
+}
+nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--gold);
+  z-index: 1;
+}
+.round,
+#mode {
+  background: #062224a6;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+}
+#mode {
+  border-radius: 24px;
+  margin-right: auto;
+  padding: 0 14px;
+  width: auto;
+  font-size: 15px;
+  letter-spacing: 0.25px;
+}
+#mode .icon:last-child {
+  width: 15px;
+}
+main {
+  margin: auto;
+  width: min(100%, 510px);
+  text-align: center;
+  padding-bottom: 2svh;
+}
+header {
+  margin-bottom: clamp(18px, 2.8svh, 30px);
+}
+.host {
+  display: block;
+  height: clamp(70px, 12svh, 122px);
+  margin: 0 auto 3px;
+  max-width: 85%;
+  overflow: visible;
+}
+.eyes {
+  transform-origin: 170px 60px;
+  animation: blink 6s infinite;
+}
+@keyframes blink {
+  0%,
+  43%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.055);
+  }
+}
+h1 {
+  font:
+    400 clamp(37px, min(8.2svh, 7vw), 75px) / 1.08 Deco,
+    Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.016em;
+  background: linear-gradient(#fff4c4 10%, #fddd92 43%, #ebb454 68%, #fedc8b 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #925126) drop-shadow(0 5px 6px #000c);
+}
+#intro {
+  font-size: clamp(16px, 2.1svh, 19px);
+  color: #ecdebb;
+  letter-spacing: 0.005em;
+  margin-top: 7px;
+}
+.ledgers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.ledger {
+  min-width: 0;
+  align-self: start;
+  background: linear-gradient(123deg, #fff4d5, #f1dfb9);
+  position: relative;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 -3px #c9a56d,
+    0 5px 0 #28190c60,
+    0 9px 18px #0003;
+}
+.ledger::before {
+  content: "";
+  inset: 6px;
+  border: 1px solid #956b3280;
+  position: absolute;
+  border-radius: 6px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(var(--line-height) + 9px),
+    7px calc(var(--line-height) + 3px),
+    7px calc(var(--line-height) - 13px),
+    0 calc(var(--line-height) - 20px)
+  );
+  pointer-events: none;
+}
+.ledger {
+  --line-height: clamp(45px, 6.2svh, 55px);
+}
+.admit {
+  --color: #155844;
+  --bright: #1e765a;
+  --symbol: #a3f5ce;
+}
+.deny {
+  --color: #842738;
+  --bright: #a43942;
+  --symbol: #ffd0bb;
+}
+.ledger h2 {
+  height: var(--line-height);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font:
+    800 15px DM,
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, var(--bright), var(--color));
+  border: 1px solid #d3aa65;
+  border-bottom: 2px dashed #fbebc4a6;
+  border-radius: 10px 10px 0 0;
+}
+.ledger h2 .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--symbol);
+  border: 1.6px solid;
+  border-radius: 50%;
+  padding: 2px;
+}
+.ledger h2::before,
+.ledger h2::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  bottom: -9px;
+  background: #041819;
+}
+.ledger h2::before {
+  left: -9px;
+  box-shadow: inset -1px 0 #d2aa6e;
+}
+.ledger h2::after {
+  right: -9px;
+  box-shadow: inset 1px 0 #d2aa6e;
+}
+.ledger ul {
+  list-style: none;
+  padding: 5px 20px 12px;
+  color: #302622;
+  container-type: inline-size;
+}
+.ledger li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(40px, 5.8svh, 52px);
+  border-bottom: 1px solid #76572f33;
+  font-size: min(22px, 14cqw, var(--fit, 22px));
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+}
+.ledger li:last-child {
+  border: 0;
+}
+.ledger .tested {
+  color: var(--color);
+  position: relative;
+}
+.tested::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  height: 6px;
+  width: 6px;
+  transform: rotate(45deg);
+  background: var(--color);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 1px 7px;
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.meta button {
+  min-height: 39px;
+}
+#tests:disabled {
+  opacity: 1;
+  color: #ccd2c7;
+}
+#tests:not(:disabled) span,
+#review {
+  text-decoration: underline;
+  text-decoration-color: #cfa85a88;
+  text-underline-offset: 4px;
+}
+#test-word {
+  display: flex;
+  gap: 10px;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #b59a61ad;
+  border-radius: 8px;
+  padding: 0 17px;
+  min-height: 54px;
+  font-size: 19px;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  background: #0e292b;
+  font-weight: 700;
+  caret-color: #ffd97e;
+}
+input::placeholder {
+  text-transform: none;
+  font-weight: 500;
+  color: #b7c6bf;
+  letter-spacing: 0;
+  font-size: 17px;
+}
+#test-word button,
+.outline {
+  border-radius: 8px;
+  background: #132e2c;
+  border: 1px solid #dbb46c;
+  color: var(--gold);
+  padding: 0 27px;
+  font-size: 17px;
+}
+#message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 47px;
+  font-size: 14px;
+  color: var(--sub);
+  padding: 6px 0;
+  gap: 0.35em;
+  overflow-wrap: anywhere;
+}
+#message.good {
+  color: var(--green);
+}
+#message.bad {
+  color: var(--red);
+}
+.gold {
+  width: 100%;
+  min-height: 56px;
+  position: relative;
+  background: var(--button);
+  color: #302011;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 3px #8d5628,
+    0 6px 14px #0004;
+}
+.gold:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #88502065;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.gold .icon {
+  transform: rotate(-14deg);
+}
+.gold .icon use {
+  stroke-width: 2;
+}
+.gold:active:not(:disabled) {
+  box-shadow: 0 1px #8d5628;
+}
+#final .meta {
+  margin: 0 0 8px;
+}
+.guest {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px 9px 20px;
+  margin-bottom: 10px;
+  background: linear-gradient(108deg, #fff4d5, #f0dba9);
+  color: #2d201a;
+  border: 1px solid #e2c58c;
+  border-radius: 9px;
+  min-height: 62px;
+}
+.guest strong {
+  font-size: 19px;
+  letter-spacing: 0.035em;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.options {
+  display: flex;
+  gap: 8px;
+}
+.guest button {
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #91744899;
+  border-radius: 6px;
+  color: var(--color);
+  background: #fffbec77;
+}
+.guest button[aria-pressed="true"] {
+  color: #fff7dd;
+  background: var(--color);
+  border-color: var(--color);
+  box-shadow: inset 0 0 0 2px #fffece52;
+}
+#submit {
+  margin-top: 14px;
+}
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color);
+}
+.verdict:not(.right) {
+  color: #932334;
+}
+#reveal h2 {
+  font:
+    800 13px DM,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin: 22px 0 7px;
+}
+#explain {
+  font-size: 19px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.end-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+.end-buttons button {
+  flex: 1;
+  min-height: 50px;
+  font-size: 16px;
+  padding: 0;
+}
+dialog {
+  width: min(92vw, 434px);
+  max-height: 91svh;
+  color: var(--white);
+  background: linear-gradient(140deg, #143334, #05191d);
+  border: 1px solid #e2b669;
+  border-radius: 15px;
+  padding: 31px 30px;
+  box-shadow:
+    inset 0 0 0 5px #06181c,
+    inset 0 0 0 6px #896639,
+    0 14px 30px #000a;
+  text-align: center;
+}
+dialog::backdrop {
+  background: #000b0ee0;
+}
+dialog[open] {
+  animation: arrive 0.2s ease-out;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+}
+dialog h2 {
+  font:
+    400 27px / 1.05 Deco,
+    serif;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 7px 16px 20px;
+  text-wrap: balance;
+}
+#close {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  height: 36px;
+  width: 36px;
+  color: var(--gold);
+  border: 0;
+  background: transparent;
+}
+#content p {
+  margin: 14px 0;
+  color: #e8e5d9;
+  text-wrap: pretty;
+}
+#content button {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  margin-top: 12px;
+}
+#content ol {
+  padding: 0 0 0 20px;
+  text-align: left;
+  color: #ede6d3;
+}
+#content li {
+  padding-left: 3px;
+  margin: 10px 0;
+}
+#content li::marker {
+  color: var(--gold);
+  font-weight: 800;
+}
+#content .note {
+  font-size: 14px;
+  color: var(--sub);
+}
+#content h3 {
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+#content .yes {
+  color: var(--green);
+}
+#content .no {
+  color: var(--red);
+}
+#content .list {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  margin: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 14px 0;
+  font-size: 13px;
+}
+.stats strong {
+  font-size: 26px;
+  display: block;
+  color: var(--gold);
+}
+#notice {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 6px 20px #0006;
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+}
+textarea {
+  width: 100%;
+  height: 110px;
+  padding: 8px;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  resize: none;
+}
+@media (hover: hover) {
+  .round:hover,
+  #mode:hover,
+  .outline:hover,
+  #test-word button:hover {
+    background: #214548;
+  }
+  button:hover:not(:disabled) {
+    filter: brightness(1.09);
+  }
+  .meta button:hover:not(:disabled) {
+    color: white;
+  }
+}
+@media (max-width: 960px) {
+  body::before {
+    background-size: max(100%, 930px) 100%;
+  }
+  .stage {
+    width: min(530px, 90vw);
+  }
+  h1 {
+    font-size: clamp(32px, min(9svh, 11vw), 62px);
+  }
+}
+@media (max-width: 700px) {
+  body::before {
+    background-size: 100% 100%;
+    opacity: 0.65;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #03191bf8 13% 87%, transparent);
+    z-index: -1;
+  }
+  .stage {
+    width: min(88vw, 470px);
+    padding-top: max(17px, env(safe-area-inset-top));
+  }
+  nav {
+    gap: 8px;
+  }
+  .round,
+  #mode {
+    height: 39px;
+  }
+  .round {
+    width: 39px;
+  }
+  #mode {
+    font-size: 14px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .host {
+    height: clamp(64px, 11svh, 95px);
+  }
+  header {
+    margin-bottom: 20px;
+  }
+  .ledgers {
+    gap: 11px;
+  }
+  .ledger {
+    --line-height: 46px;
+  }
+  .ledger h2 {
+    font-size: 13px;
+    letter-spacing: 0.095em;
+    gap: 6px;
+  }
+  .ledger h2 .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .ledger ul {
+    padding: 3px 12px 10px;
+  }
+  .ledger li {
+    font-size: clamp(11px, var(--fit, 19px), 19px);
+    height: clamp(39px, 5.5svh, 46px);
+  }
+  #intro {
+    font-size: 16px;
+  }
+  #message {
+    font-size: 13px;
+  }
+  .meta {
+    font-size: 14px;
+  }
+  #test-word button {
+    padding: 0 17px;
+  }
+  input {
+    padding: 0 12px;
+    min-height: 50px;
+    font-size: 16px;
+  }
+  input::placeholder {
+    font-size: 16px;
+  }
+  .gold {
+    min-height: 53px;
+    font-size: 17px;
+  }
+  .guest {
+    padding: 8px 9px 8px 12px;
+    min-height: 57px;
+  }
+  .guest button {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  .guest button .icon {
+    display: none;
+  }
+  .guest strong {
+    font-size: 16px;
+  }
+  #explain {
+    font-size: 16px;
+  }
+  .verdict {
+    font-size: 13px;
+  }
+}
+@media (max-height: 740px) {
+  .stage {
+    padding-top: 13px;
+  }
+  main {
+    padding-bottom: 0;
+  }
+  header {
+    margin-bottom: 15px;
+  }
+  .host {
+    height: clamp(53px, 9svh, 65px);
+  }
+  #intro {
+    font-size: 16px;
+    margin-top: 5px;
+  }
+  .ledger {
+    --line-height: 42px;
+  }
+  .ledger li {
+    height: 37px;
+  }
+  .meta {
+    margin: 3px 0;
+  }
+  #message {
+    min-height: 40px;
+  }
+  .gold,
+  input {
+    min-height: 48px;
+  }
+  h1 {
+    font-size: min(7.5svh, 11vw);
+  }
+  .guest {
+    min-height: 50px;
+    padding-block: 5px;
+  }
+  #reveal h2 {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .stage {
+    width: 92vw;
+  }
+  .ledger h2 {
+    font-size: 12px;
+  }
+  #test-word button {
+    padding: 0 12px;
+  }
+  .guest button {
+    padding: 0 7px;
+  }
+  .options {
+    gap: 5px;
+  }
+  #intro {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyes,
+  dialog[open] {
+    animation: none;
+  }
+}
+@media (max-height: 555px) and (min-aspect-ratio: 7 / 5) {
+  body::before {
+    background-size: 100% 100%;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #03191be8 14% 86%, transparent);
+    z-index: -1;
+  }
+  .stage {
+    width: min(79vw, 750px);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 36% 64%;
+    grid-template-rows: auto;
+    align-content: center;
+  }
+  main {
+    display: contents;
+  }
+  nav {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: wrap;
+    align-self: end;
+    justify-content: center;
+    gap: 7px;
+    margin: 0 8px 15px;
+  }
+  #mode {
+    margin: 0;
+    flex-basis: 100%;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+  }
+  .round {
+    width: 35px;
+    height: 35px;
+  }
+  header {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin: 0 8px 96px;
+  }
+  .host {
+    height: 55px;
+  }
+  h1 {
+    font-size: min(3.8vw, 32px);
+  }
+  #intro {
+    font-size: 14px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  #play,
+  #final {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ledger {
+    --line-height: 35px;
+  }
+  .ledger ul {
+    padding: 1px 11px 7px;
+  }
+  .ledger h2 {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ledger h2 .icon {
+    width: 17px;
+    height: 17px;
+  }
+  .ledger li {
+    height: 30px;
+    font-size: clamp(11px, var(--fit, 17px), 17px);
+  }
+  .meta,
+  .final-top {
+    margin-block: 0;
+  }
+  .meta button {
+    min-height: 34px;
+  }
+  #message {
+    min-height: 33px;
+    padding: 3px 0;
+    font-size: 12px;
+  }
+  #test-word button {
+    padding: 0 13px;
+  }
+  .gold,
+  input {
+    min-height: 42px;
+    font-size: 16px;
+  }
+  .guest {
+    min-height: 41px;
+    margin-bottom: 5px;
+    padding: 4px 9px;
+  }
+  .guest button {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+  .guest strong {
+    font-size: 15px;
+  }
+  .verdict {
+    font-size: 13px;
+  }
+  .end-buttons {
+    margin-top: 10px;
+  }
+  .end-buttons button {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  #reveal h2 {
+    margin: 7px 0 2px;
+  }
+  #explain {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm14 1 5 5m-5 0 5-5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M5 19v-6m7 6V5m7 14V9" stroke-width="3.5"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M8 8a4.1 4.1 0 1 1 6 3.5q-2 1-2 3m0 4v.25" stroke-width="2.5"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6" stroke-width="3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-width="2.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" stroke-width="2.1"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2"/></symbol>
+  </svg>
+  <div class="stage">
+    <nav aria-label="Game menu">
+      <button id="mode" aria-haspopup="dialog"><svg class="icon"><use href="#calendar"/></svg><span>Daily</span><svg class="icon"><use href="#chevron"/></svg></button>
+      <button class="round" id="sound" aria-label="Sound"><svg class="icon"><use href="#volume"/></svg></button>
+      <button class="round" id="stats" title="Statistics" aria-label="Statistics"><svg class="icon"><use href="#chart"/></svg></button>
+      <button class="round" id="help" title="How to play" aria-label="How to play"><svg class="icon"><use href="#question"/></svg></button>
+    </nav>
+    <main>
+      <header>
+        <svg class="host" viewBox="0 0 340 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop stop-color="#ffecac"/><stop offset=".43" stop-color="#ffce69"/><stop offset="1" stop-color="#ad6427"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2="0" y2="1">
+      <stop stop-color="#ff7868"/><stop offset=".45" stop-color="#dc363b"/><stop offset="1" stop-color="#881831"/>
+    </linearGradient>
+    <linearGradient id="fur" x2=".2" y2="1">
+      <stop stop-color="#253438"/><stop offset="1" stop-color="#071318"/>
+    </linearGradient>
+    <g id="wing" stroke="url(#shine)" stroke-width="1.25" fill="none">
+      <path d="M121 81 99 70H27m91 4L91 62H52m69 3L87 53H68m55 5L92 44H83"/>
+      <path d="M97 37q-5 3-7 10-1-7-6-10 5-3 6-10 2 7 7 10M52 84q-6 1-7 7-1-6-7-7 6-1 7-7 1 6 7 7M18 70l-6 3-6-3 6-3z" fill="#f5c878" stroke="none"/>
+    </g>
+    <g id="ear">
+      <path d="M126 60Q119 41 122 12Q124 7 130 11L155 29" fill="#0c171c" stroke="#ffd489" stroke-width="2"/>
+      <path d="M130 42 128 18Q140 25 148 33L133 54Z" fill="#975558"/>
+      <path d="M134 41 132 25 144 34" fill="#eca075"/>
+    </g>
+    <g id="bow">
+      <path d="M170 101Q149 88 144 91Q138 97 143 115Q146 120 169 110Z" fill="url(#ruby)" stroke="#300f14" stroke-width="2.1"/>
+      <path d="M146 95 163 103 146 100Z" fill="#ff9074"/>
+      <path d="M147 110Q151 103 169 105L164 108Z" fill="#811632"/>
+    </g>
+    <g id="eye">
+      <path d="M138 52Q147 60 164 58C162 74 141 74 138 52Z" fill="#ffde78"/>
+      <ellipse cx="154" cy="62" rx="3" ry="7" fill="#061219"/>
+      <path d="M137 50Q148 56 165 56" fill="none" stroke="#485354" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(340) scale(-1 1)"/>
+  <circle cx="170" cy="57" r="54" fill="#06151a" stroke="url(#shine)" stroke-width="1.4"/>
+  <circle cx="170" cy="57" r="49" fill="url(#shine)"/>
+  <path d="M170 5 176 29H164ZM154 8l10 22-8 2zM186 8l-10 22 8 2z" fill="#fff0bc"/>
+  <use href="#ear"/><use href="#ear" transform="translate(340) scale(-1 1)"/>
+  <path d="M125 59C125 37 145 25 170 25S215 37 215 59L219 71 213 70 216 76Q199 93 170 99Q141 93 124 76L127 70 121 71Z" fill="url(#fur)"/>
+  <path d="M137 41Q149 28 170 29L162 31Q146 32 137 41Z" fill="#4a5453"/>
+  <g class="eyes">
+    <use href="#eye"/><use href="#eye" transform="translate(340) scale(-1 1)"/>
+  </g>
+  <path d="M164 70Q170 68 176 70L170 75Z" fill="#f8b388"/>
+  <g fill="none" stroke="#f3d49b" stroke-width="1.45" stroke-linecap="round">
+    <path d="M170 75q-3 7-11 3m11-3q4 7 12 2M143 75 109 71m35 8-29 5m82-9 34-4m-35 8 29 5"/>
+  </g>
+  <path d="m153 94 17 27 17-27-17 6z" fill="#fff0c6"/>
+  <use href="#bow"/><use href="#bow" transform="translate(340) scale(-1 1)"/>
+  <rect x="163" y="98" rx="4" width="14" height="14" fill="url(#ruby)" stroke="#41101d" stroke-width="2"/>
+</svg>
+
+        <h1>Guest List</h1>
+        <p id="intro">Test words to discover who gets in.</p>
+      </header>
+      <div id="play">
+        <div class="ledgers">
+          <section class="admit ledger">
+            <h2><svg class="icon"><use href="#check"/></svg>Admitted</h2>
+            <ul id="admitted"></ul>
+          </section>
+          <section class="deny ledger">
+            <h2><svg class="icon"><use href="#cross"/></svg>Denied</h2>
+            <ul id="denied"></ul>
+          </section>
+        </div>
+        <div class="meta">
+          <button id="tests"><span></span></button>
+          <button id="hint"><svg class="icon"><use href="#bulb"/></svg>Hint</button>
+        </div>
+        <form id="test-word" novalidate>
+          <input id="word" name="word" placeholder="Enter a word" aria-label="Word to test" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+          <button type="submit">Test <svg class="icon"><use href="#arrow"/></svg></button>
+        </form>
+        <p id="message" role="status" aria-atomic="true"></p>
+        <button class="gold" id="ready"><svg class="icon"><use href="#ticket"/></svg>Sort the final four</button>
+      </div>
+      <div id="final" hidden>
+        <div class="meta final-top"><button id="review">Review clues</button><span id="progress"></span></div>
+        <div id="choices"></div>
+        <button id="submit" class="gold">Submit decisions</button>
+        <div id="reveal" hidden>
+          <h2>Tonight’s rule</h2><p id="explain"></p>
+          <div class="end-buttons"><button class="gold" id="share">Share result</button><button id="again" class="outline">Practice</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog aria-labelledby="dialog-title">
+    <button class="round" id="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="dialog-title"></h2>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <script>(()=>{var Dt=Object.freeze({status:"aborted"});function _(e,t,n){function r(c,u){if(c._zod||Object.defineProperty(c,"_zod",{value:{def:u,constr:o,traits:new Set},enumerable:!1}),c._zod.traits.has(e))return;c._zod.traits.add(e),t(c,u);let l=o.prototype,g=Object.keys(l);for(let h=0;h<g.length;h++){let y=g[h];y in c||(c[y]=l[y].bind(c))}}let i=n?.Parent??Object;class a extends i{}Object.defineProperty(a,"name",{value:e});function o(c){var u;let l=n?.Parent?new a:this;r(l,c),(u=l._zod).deferred??(u.deferred=[]);for(let g of l._zod.deferred)g();return l}return Object.defineProperty(o,"init",{value:r}),Object.defineProperty(o,Symbol.hasInstance,{value:c=>n?.Parent&&c instanceof n.Parent?!0:c?._zod?.traits?.has(e)}),Object.defineProperty(o,"name",{value:e}),o}var P=class extends Error{constructor(){super("Encountered Promise during synchronous parse. Use .parseAsync() instead.")}};var be={};function Z(e){return e&&Object.assign(be,e),be}function Fe(e,t){return typeof t=="bigint"?t.toString():t}function ke(e){return{get value(){{let n=e();return Object.defineProperty(this,"value",{value:n}),n}throw new Error("cached value already set")}}}function Ve(e){let t=e.startsWith("^")?1:0,n=e.endsWith("$")?e.length-1:e.length;return e.slice(t,n)}var Ce=Symbol("evaluating");function U(e,t,n){let r;Object.defineProperty(e,t,{get(){if(r!==Ce)return r===void 0&&(r=Ce,r=n()),r},set(i){Object.defineProperty(e,t,{value:i})},configurable:!0})}var ze="captureStackTrace"in Error?Error.captureStackTrace:(...e)=>{};function Ge(e){return typeof e=="object"&&e!==null&&!Array.isArray(e)}var jt=ke(()=>{if(typeof navigator<"u"&&navigator?.userAgent?.includes("Cloudflare"))return!1;try{let e=Function;return new e(""),!0}catch{return!1}});function ce(e,t,n){let r=new e._zod.constr(t??e._zod.def);return(!t||n?.parent)&&(r._zod.parent=e),r}function A(e){let t=e;if(!t)return{};if(typeof t=="string")return{error:()=>t};if(t?.message!==void 0){if(t?.error!==void 0)throw new Error("Cannot specify both `message` and `error` params");t.error=t.message}return delete t.message,typeof t.error=="string"?{...t,error:()=>t.error}:t}function Be(e){return Object.keys(e).filter(t=>e[t]._zod.optin==="optional"&&e[t]._zod.optout==="optional")}var Nt={safeint:[Number.MIN_SAFE_INTEGER,Number.MAX_SAFE_INTEGER],int32:[-2147483648,2147483647],uint32:[0,4294967295],float32:[-34028234663852886e22,34028234663852886e22],float64:[-Number.MAX_VALUE,Number.MAX_VALUE]};function X(e,t=0){if(e.aborted===!0)return!0;for(let n=t;n<e.issues.length;n++)if(e.issues[n]?.continue!==!0)return!0;return!1}function q(e,t){return t.map(n=>{var r;return(r=n).path??(r.path=[]),n.path.unshift(e),n})}function ae(e){return typeof e=="string"?e:e?.message}function B(e,t,n){let r={...e,path:e.path??[]};if(!e.message){let i=ae(e.inst?._zod.def?.error?.(e))??ae(t?.error?.(e))??ae(n.customError?.(e))??ae(n.localeError?.(e))??"Invalid input";r.message=i}return delete r.inst,delete r.continue,t?.reportInput||delete r.input,r}var Je=(e,t)=>{e.name="$ZodError",Object.defineProperty(e,"_zod",{value:e._zod,enumerable:!1}),Object.defineProperty(e,"issues",{value:t,enumerable:!1}),e.message=JSON.stringify(t,Fe,2),Object.defineProperty(e,"toString",{value:()=>e.message,enumerable:!1})},We=_("$ZodError",Je),Q=_("$ZodError",Je,{Parent:Error});var Rt=e=>(t,n,r,i)=>{let a=r?Object.assign(r,{async:!1}):{async:!1},o=t._zod.run({value:n,issues:[]},a);if(o instanceof Promise)throw new P;if(o.issues.length){let c=new(i?.Err??e)(o.issues.map(u=>B(u,a,Z())));throw ze(c,i?.callee),c}return o.value},ue=Rt(Q),Lt=e=>async(t,n,r,i)=>{let a=r?Object.assign(r,{async:!0}):{async:!0},o=t._zod.run({value:n,issues:[]},a);if(o instanceof Promise&&(o=await o),o.issues.length){let c=new(i?.Err??e)(o.issues.map(u=>B(u,a,Z())));throw ze(c,i?.callee),c}return o.value},le=Lt(Q),Mt=e=>(t,n,r)=>{let i=r?{...r,async:!1}:{async:!1},a=t._zod.run({value:n,issues:[]},i);if(a instanceof Promise)throw new P;return a.issues.length?{success:!1,error:new(e??We)(a.issues.map(o=>B(o,i,Z())))}:{success:!0,data:a.value}},ee=Mt(Q),Ct=e=>async(t,n,r)=>{let i=r?Object.assign(r,{async:!0}):{async:!0},a=t._zod.run({value:n,issues:[]},i);return a instanceof Promise&&(a=await a),a.issues.length?{success:!1,error:new e(a.issues.map(o=>B(o,i,Z())))}:{success:!0,data:a.value}},te=Ct(Q);var Ft="(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))",Vt=new RegExp(`^${Ft}$`);var He=e=>{let t=e?`[\\s\\S]{${e?.minimum??0},${e?.maximum??""}}`:"[\\s\\S]*";return new RegExp(`^${t}$`)};var Ye=/^(?:true|false)$/i;var se=_("$ZodCheck",(e,t)=>{var n;e._zod??(e._zod={}),e._zod.def=t,(n=e._zod).onattach??(n.onattach=[])});var Xe=_("$ZodCheckStringFormat",(e,t)=>{var n,r;se.init(e,t),e._zod.onattach.push(i=>{let a=i._zod.bag;a.format=t.format,t.pattern&&(a.patterns??(a.patterns=new Set),a.patterns.add(t.pattern))}),t.pattern?(n=e._zod).check??(n.check=i=>{t.pattern.lastIndex=0,!t.pattern.test(i.value)&&i.issues.push({origin:"string",code:"invalid_format",format:t.format,input:i.value,...t.pattern?{pattern:t.pattern.toString()}:{},inst:e,continue:!t.abort})}):(r=e._zod).check??(r.check=()=>{})}),qe=_("$ZodCheckRegex",(e,t)=>{Xe.init(e,t),e._zod.check=n=>{t.pattern.lastIndex=0,!t.pattern.test(n.value)&&n.issues.push({origin:"string",code:"invalid_format",format:"regex",input:n.value,pattern:t.pattern.toString(),inst:e,continue:!t.abort})}});var et={major:4,minor:3,patch:6};var E=_("$ZodType",(e,t)=>{var n;e??(e={}),e._zod.def=t,e._zod.bag=e._zod.bag||{},e._zod.version=et;let r=[...e._zod.def.checks??[]];e._zod.traits.has("$ZodCheck")&&r.unshift(e);for(let i of r)for(let a of i._zod.onattach)a(e);if(r.length===0)(n=e._zod).deferred??(n.deferred=[]),e._zod.deferred?.push(()=>{e._zod.run=e._zod.parse});else{let i=(o,c,u)=>{let l=X(o),g;for(let h of c){if(h._zod.def.when){if(!h._zod.def.when(o))continue}else if(l)continue;let y=o.issues.length,w=h._zod.check(o);if(w instanceof Promise&&u?.async===!1)throw new P;if(g||w instanceof Promise)g=(g??Promise.resolve()).then(async()=>{await w,o.issues.length!==y&&(l||(l=X(o,y)))});else{if(o.issues.length===y)continue;l||(l=X(o,y))}}return g?g.then(()=>o):o},a=(o,c,u)=>{if(X(o))return o.aborted=!0,o;let l=i(c,r,u);if(l instanceof Promise){if(u.async===!1)throw new P;return l.then(g=>e._zod.parse(g,u))}return e._zod.parse(l,u)};e._zod.run=(o,c)=>{if(c.skipChecks)return e._zod.parse(o,c);if(c.direction==="backward"){let l=e._zod.parse({value:o.value,issues:[]},{...c,skipChecks:!0});return l instanceof Promise?l.then(g=>a(g,o,c)):a(l,o,c)}let u=e._zod.parse(o,c);if(u instanceof Promise){if(c.async===!1)throw new P;return u.then(l=>i(l,r,c))}return i(u,r,c)}}U(e,"~standard",()=>({validate:i=>{try{let a=ee(e,i);return a.success?{value:a.data}:{issues:a.error?.issues}}catch{return te(e,i).then(o=>o.success?{value:o.data}:{issues:o.error?.issues})}},vendor:"zod",version:1}))}),Se=_("$ZodString",(e,t)=>{E.init(e,t),e._zod.pattern=[...e?._zod.bag?.patterns??[]].pop()??He(e._zod.bag),e._zod.parse=(n,r)=>{if(t.coerce)try{n.value=String(n.value)}catch{}return typeof n.value=="string"||n.issues.push({expected:"string",code:"invalid_type",input:n.value,inst:e}),n}});var we=_("$ZodBoolean",(e,t)=>{E.init(e,t),e._zod.pattern=Ye,e._zod.parse=(n,r)=>{if(t.coerce)try{n.value=!!n.value}catch{}let i=n.value;return typeof i=="boolean"||n.issues.push({expected:"boolean",code:"invalid_type",input:i,inst:e}),n}});function tt(e,t,n){e.issues.length&&t.issues.push(...q(n,e.issues)),t.value[n]=e.value}var nt=_("$ZodArray",(e,t)=>{E.init(e,t),e._zod.parse=(n,r)=>{let i=n.value;if(!Array.isArray(i))return n.issues.push({expected:"array",code:"invalid_type",input:i,inst:e}),n;n.value=Array(i.length);let a=[];for(let o=0;o<i.length;o++){let c=i[o],u=t.element._zod.run({value:c,issues:[]},r);u instanceof Promise?a.push(u.then(l=>tt(l,n,o))):tt(u,n,o)}return a.length?Promise.all(a).then(()=>n):n}});function me(e,t,n,r,i){if(e.issues.length){if(i&&!(n in r))return;t.issues.push(...q(n,e.issues))}e.value===void 0?n in r&&(t.value[n]=void 0):t.value[n]=e.value}function Jt(e){let t=Object.keys(e.shape);for(let r of t)if(!e.shape?.[r]?._zod?.traits?.has("$ZodType"))throw new Error(`Invalid element at key "${r}": expected a Zod schema`);let n=Be(e.shape);return{...e,keys:t,keySet:new Set(t),numKeys:t.length,optionalKeys:new Set(n)}}function Wt(e,t,n,r,i,a){let o=[],c=i.keySet,u=i.catchall._zod,l=u.def.type,g=u.optout==="optional";for(let h in t){if(c.has(h))continue;if(l==="never"){o.push(h);continue}let y=u.run({value:t[h],issues:[]},r);y instanceof Promise?e.push(y.then(w=>me(w,n,h,t,g))):me(y,n,h,t,g)}return o.length&&n.issues.push({code:"unrecognized_keys",keys:o,input:t,inst:a}),e.length?Promise.all(e).then(()=>n):n}var rt=_("$ZodObject",(e,t)=>{if(E.init(e,t),!Object.getOwnPropertyDescriptor(t,"shape")?.get){let c=t.shape;Object.defineProperty(t,"shape",{get:()=>{let u={...c};return Object.defineProperty(t,"shape",{value:u}),u}})}let r=ke(()=>Jt(t));U(e._zod,"propValues",()=>{let c=t.shape,u={};for(let l in c){let g=c[l]._zod;if(g.values){u[l]??(u[l]=new Set);for(let h of g.values)u[l].add(h)}}return u});let i=Ge,a=t.catchall,o;e._zod.parse=(c,u)=>{o??(o=r.value);let l=c.value;if(!i(l))return c.issues.push({expected:"object",code:"invalid_type",input:l,inst:e}),c;c.value={};let g=[],h=o.shape;for(let y of o.keys){let w=h[y],Y=w._zod.optout==="optional",xe=w._zod.run({value:l[y],issues:[]},u);xe instanceof Promise?g.push(xe.then(At=>me(At,c,y,l,Y))):me(xe,c,y,l,Y)}return a?Wt(g,l,c,u,r.value,e):g.length?Promise.all(g).then(()=>c):c}});var it=_("$ZodTuple",(e,t)=>{E.init(e,t);let n=t.items;e._zod.parse=(r,i)=>{let a=r.value;if(!Array.isArray(a))return r.issues.push({input:a,inst:e,expected:"tuple",code:"invalid_type"}),r;r.value=[];let o=[],c=[...n].reverse().findIndex(g=>g._zod.optin!=="optional"),u=c===-1?0:n.length-c;if(!t.rest){let g=a.length>n.length,h=a.length<u-1;if(g||h)return r.issues.push({...g?{code:"too_big",maximum:n.length,inclusive:!0}:{code:"too_small",minimum:n.length},input:a,inst:e,origin:"array"}),r}let l=-1;for(let g of n){if(l++,l>=a.length&&l>=u)continue;let h=g._zod.run({value:a[l],issues:[]},i);h instanceof Promise?o.push(h.then(y=>de(y,r,l))):de(h,r,l)}if(t.rest){let g=a.slice(n.length);for(let h of g){l++;let y=t.rest._zod.run({value:h,issues:[]},i);y instanceof Promise?o.push(y.then(w=>de(w,r,l))):de(y,r,l)}}return o.length?Promise.all(o).then(()=>r):r}});function de(e,t,n){e.issues.length&&t.issues.push(...q(n,e.issues)),t.value[n]=e.value}var ot=_("$ZodNullable",(e,t)=>{E.init(e,t),U(e._zod,"optin",()=>t.innerType._zod.optin),U(e._zod,"optout",()=>t.innerType._zod.optout),U(e._zod,"pattern",()=>{let n=t.innerType._zod.pattern;return n?new RegExp(`^(${Ve(n.source)}|null)$`):void 0}),U(e._zod,"values",()=>t.innerType._zod.values?new Set([...t.innerType._zod.values,null]):void 0),e._zod.parse=(n,r)=>n.value===null?n:t.innerType._zod.run(n,r)});var ct;var Ee=class{constructor(){this._map=new WeakMap,this._idmap=new Map}add(t,...n){let r=n[0];return this._map.set(t,r),r&&typeof r=="object"&&"id"in r&&this._idmap.set(r.id,t),this}clear(){return this._map=new WeakMap,this._idmap=new Map,this}remove(t){let n=this._map.get(t);return n&&typeof n=="object"&&"id"in n&&this._idmap.delete(n.id),this._map.delete(t),this}get(t){let n=t._zod.parent;if(n){let r={...this.get(n)??{}};delete r.id;let i={...r,...this._map.get(t)};return Object.keys(i).length?i:void 0}return this._map.get(t)}has(t){return this._map.has(t)}};function ut(){return new Ee}(ct=globalThis).__zod_globalRegistry??(ct.__zod_globalRegistry=ut());var Te=globalThis.__zod_globalRegistry;function lt(e,t){return new e({type:"string",...A(t)})}function st(e,t){return new e({type:"boolean",...A(t)})}function Oe(e,t){return new qe({check:"string_format",format:"regex",...A(t),pattern:e})}var J=_("ZodMiniType",(e,t)=>{if(!e._zod)throw new Error("Uninitialized schema in ZodMiniType.");E.init(e,t),e.def=t,e.type=t.type,e.parse=(n,r)=>ue(e,n,r,{callee:e.parse}),e.safeParse=(n,r)=>ee(e,n,r),e.parseAsync=async(n,r)=>le(e,n,r,{callee:e.parseAsync}),e.safeParseAsync=async(n,r)=>te(e,n,r),e.check=(...n)=>e.clone({...t,checks:[...t.checks??[],...n.map(r=>typeof r=="function"?{_zod:{check:r,def:{check:"custom"},onattach:[]}}:r)]},{parent:!0}),e.with=e.check,e.clone=(n,r)=>ce(e,n,r),e.brand=()=>e,e.register=((n,r)=>(n.add(e,r),e)),e.apply=n=>n(e)}),dt=_("ZodMiniString",(e,t)=>{Se.init(e,t),J.init(e,t)});function mt(e){return lt(dt,e)}var pt=_("ZodMiniBoolean",(e,t)=>{we.init(e,t),J.init(e,t)});function fe(e){return st(pt,e)}var cn=_("ZodMiniArray",(e,t)=>{nt.init(e,t),J.init(e,t)});function ft(e,t){return new cn({type:"array",element:e,...A(t)})}var un=_("ZodMiniObject",(e,t)=>{rt.init(e,t),J.init(e,t),U(e,"shape",()=>t.shape)});function gt(e,t){let n={type:"object",shape:e??{},...A(t)};return new un(n)}var ln=_("ZodMiniTuple",(e,t)=>{it.init(e,t),J.init(e,t)});function vt(e,t,n){let r=t instanceof E,i=r?n:t,a=r?t:null;return new ln({type:"tuple",items:e,rest:a,...A(i)})}var sn=_("ZodMiniNullable",(e,t)=>{ot.init(e,t),J.init(e,t)});function Pe(e){return new sn({type:"nullable",innerType:e})}var k=e=>"AEIOU".includes(e),W=e=>[...e].filter(k),$n=e=>[...new Set([...e].filter((t,n)=>e.indexOf(t)!==n))],hn=e=>Math.floor(e.length/2),v=(e,t,n,r,i)=>({answer:e,hint:t,accepts:n,inside:r.split(" "),outside:i.split(" ")}),D=[v("Two identical letters sit side by side.","Look for neighbors that match.",e=>/(.)\1/.test(e),"JAZZ COFFEE MOON","BLUES COCOA STAR"),v("The first and last letters match.","Compare the two ends.",e=>e.at(0)===e.at(-1),"KAYAK TENT SCISSORS","CANOE TARP PAPER"),v("There are exactly two vowels, counting repeats.","Count every vowel, even if you\u2019ve seen it before.",e=>W(e).length===2,"TRAIN MOON LEMON","PINK RADIO BANANA"),v("The letters are all on the top row of a QWERTY keyboard.","Imagine typing with just one row of keys.",e=>/^[QWERTYUIOP]+$/.test(e),"TYPEWRITER POET QUIET","POEM PAPER TIPS"),v("Every letter is different.","Cross out any letter you\u2019ve seen before.",e=>new Set(e).size===e.length,"PLUM ORANGE FIG","APPLE BANANA COCOA"),v("The word has an even number of letters.","Split the word into equal halves.",e=>e.length%2===0,"GOLD SILVER RUBY","GREEN RED AMBER"),v("The word starts with a vowel and ends with a consonant.","Check the vowels at the edges.",e=>k(e[0])&&!k(e.at(-1)),"EMBER ANT ISLAND","OPERA PEAR TREE"),v("Two letters sit next to each other in forward alphabetical order, like AB or ST.","Look for a tiny piece of the alphabet.",e=>[...e].some((t,n)=>t.charCodeAt(0)+1===e.charCodeAt(n+1)),"GHOST TABLE STOP","GOAT WOLF RAIN"),v("The same vowel appears at least twice.","One vowel makes a return appearance.",e=>/([AEIOU]).*\1/.test(e),"PEPPER PIANOLA ROBOT","DRUM VIOLA HARP"),v("The word contains a Roman numeral letter (I, V, X, L, C, D or M).","Ancient Rome had a way to write numbers.",e=>/[IVXLCDM]/.test(e),"MATH SIX LEMON","ONE THREE FOUR"),v("Vowels and consonants alternate from start to finish.","Listen for a pattern that goes back and forth.",e=>[...e].every((t,n)=>!n||k(t)!==k(e[n-1])),"BANANA OPERA TIGER","LEAP FLUTE BUTTER"),v("The first letter comes before the last in the alphabet.","Put just the two ends in alphabetical order.",e=>e[0]<e.at(-1),"CAT ANT SNOW","OWL ZEBRA POP"),v("The word has exactly one vowel.","Count how many times A, E, I, O or U appears.",e=>W(e).length===1,"GHOST PINK DRUM","SKY BOAT SINGING"),v("The word has an odd length and a vowel in the very middle.","Find the single center letter.",e=>e.length%2===1&&k(e[hn(e)]),"HEART DOG SNAIL","APPLE TREE ELBOW"),v("Every letter comes from the first half of the alphabet, A through M.","Split the alphabet into two equal groups.",e=>/^[A-M]+$/.test(e),"MAGIC BEACH FILM","MUSIC SAND JAZZ"),v("There are two different vowels side by side.","Look for a pair of unlike vowels.",e=>[...e].some((t,n)=>n>0&&k(t)&&k(e[n-1])&&t!==e[n-1]),"BOAT QUIET PIANO","MOON TEETH LEMON"),v("One letter occurs at least three times.","Look for a letter that makes a hat trick.",e=>/(.).*\1.*\1/.test(e),"BANANA SUCCESS PEPPER","COFFEE NOON APPLE"),v("The word ends with a vowel.","Pay attention to the very last letter.",e=>k(e.at(-1)),"BANANA OPERA TAXI","TAXIS PLANT DRINK"),v("The word has exactly two consonants.","Count the letters other than A, E, I, O and U.",e=>e.length-W(e).length===2,"CAT PIANO EAGLE","ACE TIGER PLANT"),v("The word contains a letter worth at least 5 points in English Scrabble (K, J, X, Q or Z).","Think of high-scoring tiles in a word game.",e=>/[KJXQZ]/.test(e),"FOX JAZZ KING","FROG SWING CROWN"),v("Read backward, the word still spells itself.","Try reading from right to left.",e=>[...e].reverse().join("")===e,"NOON MOM RADAR","TENT RIVER POINT"),v("There are as many vowels as consonants.","Count both groups of letters.",e=>W(e).length*2===e.length,"MOON ORANGE SEAT","PIZZA IDEA PRINT"),v("The word includes A or E, but never both.","Compare the first two vowels of the alphabet.",e=>e.includes("A")!==e.includes("E"),"CAT GREEN PARTY","PEAR APPLE PLUM"),v("The word can be typed with just the left hand on a QWERTY keyboard (including B).","Rest your left hand on the home row.",e=>/^[QWERTASDFGZXCVB]+$/.test(e),"WATER STAFF CAVE","RIVER FIRE TABLE"),v("The word starts and ends with the same kind of letter, either two vowels or two consonants.","What kind of letter is at each end?",e=>k(e.at(0))===k(e.at(-1)),"APPLE TIGER OBOE","ORBIT SOFA RADIO"),v("The word contains at least three different vowels.","Count vowel varieties. Repeats don\u2019t help.",e=>new Set(W(e)).size>=3,"PIANO HOUSE MOVIE","COCOA TEA TRAIN"),v("A letter repeats with exactly one letter between the pair.","Look for a tiny sandwich of three letters.",e=>/(.).\1/.test(e),"PAPER PUPPY COCOA","TENT JAZZ TABLE"),v("The word contains an unbroken run of at least three consonants.","Check how long you can go without a vowel.",e=>/[^AEIOU]{3}/.test(e),"STREET EXTRA SPRING","SUGAR ORANGE LETTER"),v("The letters appear in alphabetical order. Ties are allowed.","Read the word as a miniature alphabet.",e=>[...e].every((t,n)=>n===0||t>=e[n-1]),"ANT BEE GHOST","BAT FISH WOLF"),v("The word has exactly five letters.","Focus on length alone.",e=>e.length===5,"DANCE RHYME MUSIC","SONG DUET GUITAR"),v("Exactly one kind of letter repeats. All other letters appear once.","How many different letters make a comeback?",e=>$n(e).length===1,"APPLE ROBOT JAZZ","NOON GRAPE COFFEE"),v("Every capital letter is made entirely of straight lines.","Imagine writing the word with a ruler.",e=>/^[AEFHIKLMNTVWXYZ]+$/.test(e),"MILK VELVET HAT","MOON TEAPOT CAKE"),v("Both the first and last letters are vowels.","Check both edges for A, E, I, O or U.",e=>k(e[0])&&k(e.at(-1)),"ECHO AREA IGLOO","ICEBERG RADIO SAND"),v("The word contains a consecutive pair of identical consonants.","Look for identical neighbors that aren\u2019t vowels.",e=>/([^AEIOU])\1/.test(e),"KITTEN DRESS APPLE","MOON PEAR OCEAN"),v("Only one kind of vowel appears, once or more.","Ignore the consonants. How many different letters remain?",e=>new Set(W(e)).size===1,"BANANA SLEEP DOG","CANOE TRAIN RHYTHM"),v("The first letter appears again somewhere in the word.","Keep an eye on the very first letter.",e=>e.slice(1).includes(e[0]),"PAPER KICK BUBBLE","APPLE TANGO ECHO")],ge=[...new Set([...D.flatMap(e=>[...e.inside,...e.outside]),...`ACADEMY ACHIEVE ACID ACORN ACTOR ADMIT ADULT AFFAIR AGENT ALARM ALBUM ALLEY ALONE ALTAR ALWAYS ANIMAL ANNA ANOTHER APE APRIL ARCH ART ASH ASTRO AUDIO AUTUMN AVENUE AXE BABY BACK BADGE BAG BAKER BALLOON BALLROOM BAND BAR BASS BATH BEAR BED BEEF BEETLE BEGAN BELT BERRY BIKE BIRD BLACK BLUE BOARD BOTTLE BRASS BREAD BREAK BRIDGE BROOM BROWN BRUSH BUG BUS CAB CAMERA CAMP CANAL CAR CARPET CASTLE CELLAR CHAIR CHEF CHESS CHICK CITY CLASS CLOCK CLUB COAT COLOR CORAL CORNER CROW CUTE DAD DAISY DART DATE DAY DEAD DEAR DEER DELTA DEN DIARY DICE DISCO DOLPHIN DOOR DOUBT DOVE DOWN DRAW DRIP DUST EAST EASY EDIT EGG EIGHT ELEVATOR END ENTER EYE FACE FADE FALL FARM FAST FEAST FEEL FEET FERRY FEVER FIELD FIFTH FISH FIVE FLOOR FLOWER FOREST FOUR FREE FRIEND FRONT FRUIT FUNNY GAME GARDEN GATE GECKO GIFT GIN GIRL GLASS GLOW GO GOOD GRASS GUEST GUM HAIR HALL HAND HAPPY HARD HAZE HEAD HEAL HEAT HILL HONEY HORSE HOTEL HOT HUNT ICE INBOX IRON IVY JACK JET JOIN JOKE JUICE JUMP KITE KNEE LAKE LAMB LAMP LATE LAUGH LEAF LEFT LIGHT LIME LINE LIST LIVE LOCK LUCK LUNCH MAP MARKET MASK MEAL MELON MIDNIGHT MILK MIRROR MIX MONEY MOUSE MUG MUSE MYSTERY NAME NEON NIGHT NINE NOTE NURSE OAK OFFICE OIL OLD OLIVE ONLY ORDER OVEN OXO PALACE PALM PAN PANEL PARK PARTY PASS PAST PATH PAW PEACH PEN PEONY PIE PIG PIN PINOT PIPE PLAN PLAY POND PONY POOL POST POWER QUEEN QUICK QUIT QUOTE RABBIT RACE RACK RAINBOW RAT READ RED REED REPOT RING RITZ ROAD ROCK ROOM ROPE ROSE ROUND RUG RUN SAD SALAD SALT SAVE SCARF SCHOOL SEA SEAT SECRET SEED SHOE SHOP SHOW SIGN SISTER SKIRT SMILE SMOKE SNAKE SOCK SOFT SOLO SOUND SOUP SPACE SPADE SQUARE STAGE STAMP STONE STOP SUGAR SUIT SUMMER SUN SWEET TACO TASTE TEAM TEN THANK THING THINK TICKET TIME TINY TOAST TOOTH TOP TOWER TOY TRICK TRUE TRUFFLE TRUMPET TUNE TWELVE TWO UMBRELLA UNICORN UPON USER VAN VISIT WAIT WATCH WAVE WEIGHT WELCOME WEST WHITE WINDOW WINE WING WINTER WISH WORK WORLD WRITE YELLOW YES ZERO ZIP ZOO
+  CIVIC ROTOR MOM POP DID PEEP KICK REFER STATS TOT EVE MADAM WOW DEED TENET SOLOS RACECAR NUN DUD GIG SOS OTTO TOOT PIP
+  IT PET QUITE RIPE ROPE TOPIC POT POUR PRETTY PUPPET ROUTE TOUR TROUT TWEET WET WIRE WIT YET YOU YOUR UPPER PURE PUP TIRE TRUE PITY TREE TRY OUT TYPE WEPT POWER
+  CAGE STARE CARE CAREER SAGE EDGE WASTE BETTER TASTE SEW CRAB CARD CAFE BEET WAVE SWERVE EXTRA GEAR FAST GREAT STEP TAX TEAR VAST SAFER SEAT RAVE TREAT WEST BEAD
+  LATE KNIFE TELL LANE FINE MAIL WIN HINT KITTEN FLY FAME EXAM EAT TENT MYTH KEY THIN HIT TWIN TINY LEAF TAIL MEAT ALIVE MINT ITEM HIKE
+  ABLE ACE ALMOST ART AUNT BELT BENT BILL BOSS BOY CHIN CHOP CITY CLOT DOT DRY EGG END FIG FIN FIRST FIT FLY FOX GLORY HIM HOP INK JOY LOSS LOW MOST NOW OPT ROW SKY WHY
+  MISSISSIPPI BUBBLES TATTOO TOMORROW PAPAYA TATTERED ASSESS FLUFFY AVOCADO TENNESSEE GIGGLING TREATMENT SHEEPISH MAMMAL COMMITTEE EVERGREEN REFEREE COCONUT NINETEEN BEEHIVE PANAMA ANANAS STRESSES TALLER LETTERS SEESAW
+  BALLET BALLOON CHEESE CHEETAH CHERRY CINEMA DRAGON EERIE ELEPHANT FIFTEEN FLAMINGO GIRAFFE GUITAR HAPPINESS HEAVEN KANGAROO LANTERN LETTER LOLLIPOP MONKEY MUFFIN MUSEUM OCTOPUS ORCHESTRA PARADE PARROT PASSWORD PEACOCK PEOPLE POTATO PURPLE RAINBOW REMEMBER ROCKET SANDWICH SATURDAY SCREEN SCREAM SCRUB STREET STRING STRONG SUCCESS SWIMMER THRILL THROUGH TOMORROW TROOP TURTLE VANILLA WATERFALL WHISPER WIZARD YESTERDAY`.split(/\s+/)])];var $e=20803,_n=/^[a-z]{1,16}$/i,ve=Pe(fe()),yn=gt({probes:ft(mt().check(Oe(/^[A-Z]{1,16}$/))),hint:fe(),picks:Pe(vt([ve,ve,ve,ve])),done:fe()}),ht=()=>({probes:[],hint:!1,picks:null,done:!1});function Ue(e,t){let n=e.slice(),r=t;for(let i=n.length-1;i>0;i--){r=Math.imul(r,1664525)+1013904223>>>0;let a=Math.floor(r/2**32*(i+1));[n[i],n[a]]=[n[a],n[i]]}return n}function _t(e,t,n,r){let i=[],a=[];for(let o of e)if(t(o)?i.length<n&&i.push(o):a.length<r&&a.push(o),i.length===n&&a.length===r)break;return{inside:i,outside:a}}function j(e){let t=e-$e,n=Math.floor(t/D.length),r=((t+n*11)%D.length+D.length)%D.length,i=D[r];if(n===0)return{...i,day:e};for(let a=0;a<256;a++){let{inside:o,outside:c}=_t(Ue(ge,e*101+a),i.accepts,3,3);if(!D.some(l=>l!==i&&o.every(l.accepts)&&!c.some(l.accepts)))return{...i,inside:o,outside:c,day:e}}return{...i,day:e}}function re(e,t){let n=new Set([...e.inside,...e.outside,...t.probes]),r=Ue(ge,e.day*371).filter(u=>!n.has(u)),i=[2,1,3,2,2][Math.abs(e.day)%5],{inside:a,outside:o}=_t(r,e.accepts,i,4-i),c=[...a,...o];if(c.length<4){for(let u of r)if(c.includes(u)||c.push(u),c.length===4)break}return Ue(c,e.day*997)}function yt(e,t,n){if(t.picks)return"locked";let r=n.trim();if(!_n.test(r))return"invalid";let i=r.toUpperCase();return e.inside.includes(i)||e.outside.includes(i)||t.probes.includes(i)?"repeat":t.probes.length>=ge.length-10&&re(e,{...t,probes:[...t.probes,i]}).length<4?"full":(t.probes.push(i),e.accepts(i)?"in":"out")}function xt(e){return e.done||!e.picks||e.picks.includes(null)?!1:(e.done=!0,!0)}function ie(e,t){if(!t.done)return null;let n=re(e,t),r=n.map((i,a)=>e.accepts(i)===t.picks[a]);return{guests:n,correct:r,won:r.every(Boolean),tests:t.probes.length}}function Ae(e,t){let n=yn.parse(JSON.parse(t));if(new Set([...e.inside,...e.outside,...n.probes]).size!==n.probes.length+6||n.done&&(!n.picks||n.picks.includes(null))||re(e,n).length!==4)throw new Error("Incomplete round");return n}function bt(e,t){let n=0,r=0,i=0,a=0,o;for(let c of[...e.keys()].sort((u,l)=>u-l)){if(c>t)continue;let u=ie(j(c),e.get(c));if(u){if(i++,!u.won){n=0;continue}a++,n=o===c-1?n+1:1,o=c,r=Math.max(r,n)}}return o<t-1&&(n=0),{played:i,wins:a,best:r,streak:n}}var f=e=>document.querySelector(e),L=f("dialog"),V=f("#content"),K=f("#word"),_e="guest-list:v1:",wt=`${_e}daily:`,he=new Map,xn=!matchMedia("(prefers-reduced-motion: reduce)").matches,De=()=>{let e=new Date;return Date.UTC(e.getFullYear(),e.getMonth(),e.getDate())/864e5},bn=e=>new Date(e*864e5).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"}),Ne=()=>`Daily #${O-$e+350}`,ye=e=>e===1?"1 test":`${e} tests`,O=De(),I=!0,x,$,It;function oe(e){let t=f("#notice");t.textContent=e,t.hidden=!1,clearTimeout(It),It=setTimeout(()=>{t.hidden=!0},3e3)}function Ze(e){try{return he.get(e)??localStorage.getItem(e)}catch{return he.get(e)}}function Et(e,t){try{localStorage.setItem(e,t),he.delete(e)}catch{he.set(e,t),oe("Progress is available in this tab only.")}}function Re(){return I?wt+O:`${_e}practice`}function H(){Et(Re(),JSON.stringify({...$,day:x.day}))}var R,M=Ze(`${_e}mute`)==="1";function F(...e){if(!(M||!window.AudioContext)){R??=new AudioContext,R.state==="suspended"&&R.resume();for(let[t,n]of e.entries()){let r=R.currentTime+t*.09,i=R.createOscillator(),a=R.createGain();i.frequency.value=n,a.gain.setValueAtTime(.001,r),a.gain.exponentialRampToValueAtTime(.1,r+.009),a.gain.exponentialRampToValueAtTime(1e-4,r+.38),i.connect(a).connect(R.destination),i.start(r),i.stop(r+.4)}}}function Tt(){f("#sound use").setAttribute("href",M?"#mute":"#volume"),f("#sound").setAttribute("aria-pressed",String(!M)),f("#sound").title=M?"Turn sound on":"Mute sound"}f("#sound").onclick=()=>{M=!M,Et(`${_e}mute`,M?"1":"0"),Tt(),F(440,660)};Tt();function G(e){f("#dialog-title").textContent=e,V.replaceChildren(),L.open||L.showModal(),L.scrollTop=0}function S(){L.close()}f("#close").onclick=S;L.onclick=e=>{let t=L.getBoundingClientRect();e.target===L&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&S()};function b(e,t,n=""){let r=document.createElement(e);return r.textContent=t,r.className=n,r}function T(e,t=""){V.append(b("p",e,t))}function z(e,t,n="outline"){let r=b("button",e,n);r.onclick=t,V.append(r)}function kt(e){let t=document.createElementNS("http://www.w3.org/2000/svg","svg");t.setAttribute("class","icon"),t.setAttribute("aria-hidden","true");let n=document.createElementNS(t.namespaceURI,"use");return n.setAttribute("href",`#${e}`),t.append(n),t}function zt(){let e;do e=j(1e6+crypto.getRandomValues(new Uint32Array(1))[0]%1e6);while(e.accepts===x?.accepts||e.accepts===j(O).accepts);return e}function C(e,t=!1){S(),I=e;let n=t?null:Ze(Re());$=ht();try{if(I)x=j(O);else if(n){let{day:r}=JSON.parse(n);if(!Number.isSafeInteger(r)||r<1e6||r>=2e6)throw new Error("Invalid practice day");x=j(r)}else x=zt();n&&($=Ae(x,n))}catch{x=I?j(O):zt(),oe("This round couldn\u2019t be restored.")}I||H(),f("#mode span").textContent=I?Ne():"Practice",f("#mode").setAttribute("aria-label",`${f("#mode span").textContent}. Choose puzzle`),K.value="",Me(),window.scrollTo(0,0)}function N(){return O===De()?!1:(O=De(),I&&(C(!0),oe("A new guest list is ready.")),I)}window.addEventListener("focus",N);document.addEventListener("visibilitychange",N);setInterval(N,3e4);window.addEventListener("storage",e=>{e.key===Re()&&I&&C(!0)});function Ot(e){return[...e?x.inside:x.outside,...$.probes.filter(t=>x.accepts(t)===e)]}function je(e,t=""){let n=f("#message");n.textContent=e,n.className=t}function Le(e){for(let n of[!0,!1]){let r=f(n?"#admitted":"#denied");r.replaceChildren();let i=Ot(n);for(let[a,o]of i.entries()){if(a<i.length-3)continue;let c=b("li",o,a>=3?"tested":"");c.style.setProperty("--fit",`${(o.length>12?130:118)/o.length}cqw`),r.append(c),xn&&o===e&&c.animate([{transform:"scale(1.13)",opacity:.4},{transform:"scale(1)",opacity:1}],{duration:280,easing:"ease-out"})}}let t=$.probes.length;f("#tests span").textContent=t?`${ye(t)} \xB7 View all`:"0 tests",f("#tests").disabled=!t,f("#hint").lastChild.textContent=$.hint?"Show hint":"Hint"}f("#test-word").onsubmit=e=>{if(e.preventDefault(),N())return;let t=yt(x,$,K.value),n={invalid:"Use 1\u201316 letters, A through Z.",repeat:"Already on the list. Try a new word.",full:"Only the final four are left. Ready?"};if(n[t]){je(n[t],"bad"),K.focus(),K.select();return}if(t==="locked")return;H();let r=$.probes.at(-1);Le(r);let i=t==="in";je(i?`${r} gets in.`:`${r} is turned away.`,i?"good":"bad"),i?F(523,784):F(294,220),K.value="",K.focus({preventScroll:!0})};function Pt(){G("Guest list");for(let e of[!0,!1])V.append(b("h3",e?"Admitted":"Denied",e?"yes":"no")),T(Ot(e).join(" \xB7 "),"list");T(`${ye($.probes.length)}${$.hint?" \xB7 Hint used":""}`,"note"),$.hint&&T(x.hint),z("Back to game",S,"gold")}f("#tests").onclick=Pt;f("#review").onclick=Pt;function Ut(){if(G("A little help"),$.hint){T(x.hint),z("Got it",S,"gold");return}T("A hint is free. Your result will show that you used it."),z("Reveal hint",()=>{N()||$.picks||($.hint=!0,H(),Le(),Ut())},"gold"),z("Keep guessing",S)}f("#hint").onclick=Ut;f("#ready").onclick=()=>{G("Ready for the door?"),T("You\u2019ll get four new words to let in or turn away. Get all four right to win."),T("You can review the list, but you can\u2019t test more words once you start.","note"),z("Start the final four",()=>{N()||$.picks||($.picks=[null,null,null,null],H(),S(),F(392,523),Me())},"gold"),z("Keep testing",S)};function St(){for(let[t,n]of[...document.querySelectorAll(".options")].entries())for(let[r,i]of[...n.children].entries())i.setAttribute("aria-pressed",String($.picks[t]===(r===0)));let e=$.picks.filter(t=>t!==null).length;f("#progress").textContent=`${e} of 4 chosen`,f("#submit").disabled=e!==4}function Me(){let e=!$.picks;if(f("#play").hidden=!e,f("#final").hidden=e,e){f("#intro").textContent="Test words to discover who gets in.",Le(),je("Find the secret rule in as few tests as possible.");return}let t=ie(x,$);f("#intro").textContent="The final four. Who gets in?";let n=f("#choices");n.replaceChildren();for(let[i,a]of re(x,$).entries()){let o=b("div","","guest");if(o.append(b("strong",a)),t){let c=t.correct[i],u=x.accepts(a)?"Admit":"Deny",l=b("span",c?`${u} \xB7 Correct`:`Should ${u.toLowerCase()}`,c?"verdict right admit":"verdict");l.prepend(kt(c?"check":"cross")),o.append(l)}else{let c=b("div","","options");c.setAttribute("role","group"),c.setAttribute("aria-label",a);for(let u of[!0,!1]){let l=u?"Admit":"Deny",g=b("button",l,u?"admit":"deny");g.prepend(kt(u?"check":"cross")),g.setAttribute("aria-label",`${l} ${a}`),g.onclick=()=>{N()||$.done||($.picks[i]=u,St(),H(),F(392))},c.append(g)}o.append(c)}n.append(o)}if(f("#submit").hidden=$.done,f("#reveal").hidden=!$.done,!t){St();return}let r=t.correct.filter(Boolean).length;f("#intro").textContent=t.won?"Perfect! All four correct.":`${r} of 4 correct. The list is closed.`,f("#progress").textContent=ye(t.tests)+($.hint?" \xB7 Hint used":""),f("#explain").textContent=x.answer,f("#share").hidden=!I,f("#again").textContent=I?"Play practice":"Next practice"}f("#submit").onclick=()=>{N()||!xt($)||(H(),Me(),ie(x,$).won?F(392,494,587,784,988):F(330,294,247),f("#reveal").scrollIntoView({block:"nearest"}))};f("#again").onclick=()=>C(!1,!0);f("#share").onclick=async()=>{let e=ie(x,$),t=e.correct.map(r=>r?"\u{1F7E9}":"\u{1F7E5}").join(""),n=`Guest List \xB7 ${Ne()}
+${t} \xB7 ${ye(e.tests)}${$.hint?" \xB7 Hint":""}
+https://katherinebernstein.github.io/guest-list/`;try{await navigator.clipboard.writeText(n),oe("Result copied!")}catch{G("Copy result");let r=b("textarea",n);r.readOnly=!0,r.setAttribute("aria-label","Copy your result"),V.append(r),r.select()}};f("#mode").onclick=()=>{G("Choose a list"),T("The daily rule changes at local midnight. Practice rounds don\u2019t affect your streak."),z(`${Ne()} \xB7 ${bn(O)}`,()=>I?S():C(!0),"gold"),I&&z("Practice",()=>C(!1)),I||z("New practice round",()=>C(!1,!0))};f("#stats").onclick=()=>{let e=new Map;for(let o=$e-349;o<=O;o++){let c=Ze(wt+o);if(c)try{e.set(o,Ae(j(o),c))}catch{oe("Skipped an unreadable score.")}}let{played:t,wins:n,streak:r,best:i}=bt(e,O);G("Daily stats");let a=b("div","","stats");for(let[o,c]of[["Played",t],["Won",n],["Streak",r],["Best",i]]){let u=b("div",o);u.prepend(b("strong",c)),a.append(u)}V.append(a),T("Get all four decisions right to keep your daily streak. Your stats stay in this browser.","note"),z("Back to game",S,"gold")};f("#help").onclick=()=>{G("How to play");let e=b("ol","");for(let t of["One secret rule decides which words get in. Compare the admitted and denied words.","Test any combination of 1\u201316 letters at the door. Repeats don\u2019t count. Fewer tests earn a better score.","When you\u2019re ready, sort four new words. You can change your picks until you submit. Get all four right to win."])e.append(b("li",t));V.append(e),T("Vowels are A, E, I, O and U. Treat Y as a consonant. Think about spelling, not meaning.","note"),z("Got it",S,"gold")};C(!0);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041d1f">
+  <meta name="description" content="Guess the secret rule at a very exclusive club. Test words at the door, then decide who gets in. A new word puzzle every day.">
+  <title>Guest List · Daily word puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <!-- style -->
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm14 1 5 5m-5 0 5-5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M5 19v-6m7 6V5m7 14V9" stroke-width="3.5"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M8 8a4.1 4.1 0 1 1 6 3.5q-2 1-2 3m0 4v.25" stroke-width="2.5"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6" stroke-width="3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-width="2.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" stroke-width="2.1"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2"/></symbol>
+  </svg>
+  <div class="stage">
+    <nav aria-label="Game menu">
+      <button id="mode" aria-haspopup="dialog"><svg class="icon"><use href="#calendar"/></svg><span>Daily</span><svg class="icon"><use href="#chevron"/></svg></button>
+      <button class="round" id="sound" aria-label="Sound"><svg class="icon"><use href="#volume"/></svg></button>
+      <button class="round" id="stats" title="Statistics" aria-label="Statistics"><svg class="icon"><use href="#chart"/></svg></button>
+      <button class="round" id="help" title="How to play" aria-label="How to play"><svg class="icon"><use href="#question"/></svg></button>
+    </nav>
+    <main>
+      <header>
+        <!-- host -->
+        <h1>Guest List</h1>
+        <p id="intro">Test words to discover who gets in.</p>
+      </header>
+      <div id="play">
+        <div class="ledgers">
+          <section class="admit ledger">
+            <h2><svg class="icon"><use href="#check"/></svg>Admitted</h2>
+            <ul id="admitted"></ul>
+          </section>
+          <section class="deny ledger">
+            <h2><svg class="icon"><use href="#cross"/></svg>Denied</h2>
+            <ul id="denied"></ul>
+          </section>
+        </div>
+        <div class="meta">
+          <button id="tests"><span></span></button>
+          <button id="hint"><svg class="icon"><use href="#bulb"/></svg>Hint</button>
+        </div>
+        <form id="test-word" novalidate>
+          <input id="word" name="word" placeholder="Enter a word" aria-label="Word to test" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+          <button type="submit">Test <svg class="icon"><use href="#arrow"/></svg></button>
+        </form>
+        <p id="message" role="status" aria-atomic="true"></p>
+        <button class="gold" id="ready"><svg class="icon"><use href="#ticket"/></svg>Sort the final four</button>
+      </div>
+      <div id="final" hidden>
+        <div class="meta final-top"><button id="review">Review clues</button><span id="progress"></span></div>
+        <div id="choices"></div>
+        <button id="submit" class="gold">Submit decisions</button>
+        <div id="reveal" hidden>
+          <h2>Tonight’s rule</h2><p id="explain"></p>
+          <div class="end-buttons"><button class="gold" id="share">Share result</button><button id="again" class="outline">Practice</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog aria-labelledby="dialog-title">
+    <button class="round" id="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="dialog-title"></h2>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <!-- game -->
+</body>
+</html>

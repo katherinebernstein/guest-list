@@ -1,0 +1,49 @@
+<svg class="host" viewBox="0 0 340 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop stop-color="#ffecac"/><stop offset=".43" stop-color="#ffce69"/><stop offset="1" stop-color="#ad6427"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2="0" y2="1">
+      <stop stop-color="#ff7868"/><stop offset=".45" stop-color="#dc363b"/><stop offset="1" stop-color="#881831"/>
+    </linearGradient>
+    <linearGradient id="fur" x2=".2" y2="1">
+      <stop stop-color="#253438"/><stop offset="1" stop-color="#071318"/>
+    </linearGradient>
+    <g id="wing" stroke="url(#shine)" stroke-width="1.25" fill="none">
+      <path d="M121 81 99 70H27m91 4L91 62H52m69 3L87 53H68m55 5L92 44H83"/>
+      <path d="M97 37q-5 3-7 10-1-7-6-10 5-3 6-10 2 7 7 10M52 84q-6 1-7 7-1-6-7-7 6-1 7-7 1 6 7 7M18 70l-6 3-6-3 6-3z" fill="#f5c878" stroke="none"/>
+    </g>
+    <g id="ear">
+      <path d="M126 60Q119 41 122 12Q124 7 130 11L155 29" fill="#0c171c" stroke="#ffd489" stroke-width="2"/>
+      <path d="M130 42 128 18Q140 25 148 33L133 54Z" fill="#975558"/>
+      <path d="M134 41 132 25 144 34" fill="#eca075"/>
+    </g>
+    <g id="bow">
+      <path d="M170 101Q149 88 144 91Q138 97 143 115Q146 120 169 110Z" fill="url(#ruby)" stroke="#300f14" stroke-width="2.1"/>
+      <path d="M146 95 163 103 146 100Z" fill="#ff9074"/>
+      <path d="M147 110Q151 103 169 105L164 108Z" fill="#811632"/>
+    </g>
+    <g id="eye">
+      <path d="M138 52Q147 60 164 58C162 74 141 74 138 52Z" fill="#ffde78"/>
+      <ellipse cx="154" cy="62" rx="3" ry="7" fill="#061219"/>
+      <path d="M137 50Q148 56 165 56" fill="none" stroke="#485354" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(340) scale(-1 1)"/>
+  <circle cx="170" cy="57" r="54" fill="#06151a" stroke="url(#shine)" stroke-width="1.4"/>
+  <circle cx="170" cy="57" r="49" fill="url(#shine)"/>
+  <path d="M170 5 176 29H164ZM154 8l10 22-8 2zM186 8l-10 22 8 2z" fill="#fff0bc"/>
+  <use href="#ear"/><use href="#ear" transform="translate(340) scale(-1 1)"/>
+  <path d="M125 59C125 37 145 25 170 25S215 37 215 59L219 71 213 70 216 76Q199 93 170 99Q141 93 124 76L127 70 121 71Z" fill="url(#fur)"/>
+  <path d="M137 41Q149 28 170 29L162 31Q146 32 137 41Z" fill="#4a5453"/>
+  <g class="eyes">
+    <use href="#eye"/><use href="#eye" transform="translate(340) scale(-1 1)"/>
+  </g>
+  <path d="M164 70Q170 68 176 70L170 75Z" fill="#f8b388"/>
+  <g fill="none" stroke="#f3d49b" stroke-width="1.45" stroke-linecap="round">
+    <path d="M170 75q-3 7-11 3m11-3q4 7 12 2M143 75 109 71m35 8-29 5m82-9 34-4m-35 8 29 5"/>
+  </g>
+  <path d="m153 94 17 27 17-27-17 6z" fill="#fff0c6"/>
+  <use href="#bow"/><use href="#bow" transform="translate(340) scale(-1 1)"/>
+  <rect x="163" y="98" rx="4" width="14" height="14" fill="url(#ruby)" stroke="#41101d" stroke-width="2"/>
+</svg>
